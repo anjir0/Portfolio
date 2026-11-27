@@ -1,0 +1,164 @@
+import { useEffect, useState } from 'react';
+
+const email = 'vmercado04052004@gmail.com';
+const skills = [
+  { title: 'Front End', value: '[Add your skills]' },
+  { title: 'Design & Editing', value: '[Add your tools or skills]' },
+  { title: 'Additional Skills', value: '[Add relevant skills]' },
+];
+const certifications = [
+  '2658c064-622a-4035-9809-eed80e25598f',
+  '0830b470-0e6f-4f9a-a25c-fb3634ab3449',
+  'e65caeb2-e63d-4a90-a8a3-6c1632f7603c',
+  '620d3fdd-170a-4685-9938-56081f9e7457',
+];
+const artworks = [
+  { key: 'whales', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster · Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
+  { key: 'retro', alt: 'Retro computer desktop interface artwork', type: 'Digital composition · Photoshop', title: 'Retro Interface', description: 'A nostalgic desktop-inspired visual built around layered windows, texture, and a vintage digital aesthetic.' },
+  { key: 'coffee', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster · Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
+  { key: 'evolve', alt: 'Evolve magazine cover design', type: 'Editorial design · Photoshop', title: 'Evolve — Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
+];
+
+function SectionHeading({ kicker, title, note }) {
+  return <div className="section-head"><div><div className="kicker">{kicker}</div><h2>{title}</h2></div><p className="section-note">{note}</p></div>;
+}
+
+function Navigation() {
+  const links = [['about', 'About & Skills'], ['projects', 'Projects'], ['edits', 'Works & Edits'], ['video-edits', 'Video Edits'], ['certifications', 'Certifications'], ['contact', 'Contact']];
+  return (
+    <header className="topbar">
+      <nav className="nav wrap" aria-label="Main navigation">
+        <a className="brand" href="#home">VM<span aria-hidden="true">.</span><span className="sr-only"> Vesti Mercado</span></a>
+        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="home"><div className="wrap">
+      <div className="eyebrow">Portfolio · Front End · Design · Editing</div>
+      <h1>Vesti <span>Mercado</span></h1>
+      <p className="hero-copy">I’m a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
+      <div className="actions"><a className="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href={`mailto:${email}`}>Get in touch</a></div>
+    </div></section>
+  );
+}
+
+function About() {
+  return (
+    <section className="section" id="about"><div className="wrap">
+      <SectionHeading kicker="A little about me" title="About & Skills" note="A quick overview of what I do and the tools I use." />
+      <div className="about-grid">
+        <div className="about-text"><p>I’m interested in the details that make a digital experience feel clear, useful, and considered. My work sits across front end development, design, and editing.</p><p>More about my background: <span className="placeholder">[Add a short personal detail, focus, or area of interest.]</span></p></div>
+        <div className="skill-groups" aria-label="Skills grouped by category">{skills.map(({ title, value }) => <article className="skill-group" key={title}><h3>{title}</h3><div className="tags"><span className="tag placeholder">{value}</span></div></article>)}</div>
+      </div>
+    </div></section>
+  );
+}
+
+function Projects() {
+  return (
+    <section className="section" id="projects"><div className="wrap">
+      <SectionHeading kicker="Selected work" title="Projects" note="A few examples of work, with the context and outcome behind each one." />
+      <div className="cards">{[1, 2].map((number) => <article className="card" key={number}>
+        <div className="card-top"><h3 className="placeholder">[Project title]</h3><span className="index">{String(number).padStart(2, '0')}</span></div>
+        <p><strong>Role / context:</strong> <span className="placeholder">[Add your role and context.]</span><br /><strong>What I did:</strong> <span className="placeholder">[Describe what you built or contributed.]</span><br /><strong>Outcome:</strong> <span className="placeholder">[Add a confirmed result, or remove this line.]</span></p>
+        <a className="button secondary" href="#contact">Project link to add ↗</a>
+      </article>)}</div>
+    </div></section>
+  );
+}
+
+function WorksAndEdits() {
+  const [artwork, setArtwork] = useState({});
+  useEffect(() => {
+    let active = true;
+    fetch('/assets/edits/images.json')
+      .then((response) => { if (!response.ok) throw new Error('Artwork bundle unavailable'); return response.json(); })
+      .then((data) => { if (active) setArtwork(data); })
+      .catch((error) => console.error('Could not load Works & Edits artwork:', error));
+    return () => { active = false; };
+  }, []);
+
+  return (
+    <section className="section edits-section" id="edits"><div className="wrap">
+      <SectionHeading kicker="Visual experiments & creative work" title="Works & Edits" note="A selection of graphic design and Photoshop pieces exploring composition, typography, image editing, and visual storytelling." />
+      <div className="edit-grid">{artworks.map((item, index) => {
+        const src = artwork[item.key] ? `data:image/webp;base64,${artwork[item.key]}` : undefined;
+        return <article className="edit-card" key={item.key}>
+          <a className="edit-image" href={src ?? '#edits'} target={src ? '_blank' : undefined} rel={src ? 'noopener noreferrer' : undefined} aria-label={`Open ${item.title}`}>
+            {src && <img src={src} alt={item.alt} loading="lazy" />}
+          </a>
+          <div className="edit-info"><div><span className="edit-type">{item.type}</span><h3>{item.title}</h3></div><span className="edit-number">{String(index + 1).padStart(2, '0')}</span></div>
+          <p>{item.description}</p>
+        </article>;
+      })}</div>
+    </div></section>
+  );
+}
+
+function VideoEdits() {
+  return (
+    <section className="section video-edits-section" id="video-edits"><div className="wrap">
+      <SectionHeading kicker="Motion & storytelling" title="Video Edits" note="Promotions, walkthroughs, and other video work." />
+      <div className="video-grid"><article className="edit-card video-card">
+        <video className="video-player" controls preload="none" playsInline aria-label="Mataya-Taya Advertisement video">
+          <source src="/assets/videos/mataya-taya-advertisement.mp4" type="video/mp4" />
+          Your browser does not support embedded video. <a href="/assets/videos/mataya-taya-advertisement.mp4">Open the video file</a>.
+        </video>
+        <div className="edit-info"><div><span className="edit-type">Promotional edit</span><h3>Mataya-Taya Advertisement</h3></div><span className="edit-number">01</span></div>
+      </article></div>
+    </div></section>
+  );
+}
+
+function Certifications() {
+  return (
+    <section className="section" id="certifications"><div className="wrap">
+      <SectionHeading kicker="Learning & credentials" title="Certifications" note="Use each link to verify the credential. Titles and dates need confirmation." />
+      <div className="cards">{certifications.map((id, index) => <article className="card" key={id}>
+        <div className="card-top"><h3>Cisco Networking Academy credential</h3><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
+        <div className="cert-meta">Issuer: Cisco Networking Academy · Date: <span className="placeholder">[Add issue date]</span></div>
+        <p>Credential title: <span className="placeholder">[Confirm certificate title]</span></p>
+        <a className="button secondary" href={`https://www.netacad.com/certificates/?issuanceId=${id}`} target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
+      </article>)}</div>
+    </div></section>
+  );
+}
+
+function Contact() {
+  const [copied, setCopied] = useState(false);
+  async function copyEmail() {
+    try { await navigator.clipboard.writeText(email); setCopied(true); window.setTimeout(() => setCopied(false), 2200); }
+    catch { window.location.href = `mailto:${email}`; }
+  }
+  return (
+    <section className="section" id="contact"><div className="wrap"><div className="contact-box">
+      <div><div className="kicker">Let’s connect</div><h2>Have a project in mind?</h2><p>Reach out by email. I’d be happy to hear from you.</p><a className="email" href={`mailto:${email}`}>{email}</a></div>
+      <div className="contact-actions"><a className="button" href={`mailto:${email}`}>Send an email</a><button className="button secondary" type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email'}</button></div>
+    </div></div></section>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.section-head,.about-grid,.card,.contact-box,.edit-card').forEach((element, index) => {
+      element.classList.add('reveal');
+      if (element.classList.contains('card') || element.classList.contains('edit-card')) element.style.transitionDelay = `${(index % 4) * 70}ms`;
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return <>
+    <Navigation />
+    <main><Hero /><About /><Projects /><WorksAndEdits /><VideoEdits /><Certifications /><Contact /></main>
+    <footer className="footer wrap"><span>© {new Date().getFullYear()} Vesti Mercado</span><a href="#home">Back to top ↑</a></footer>
+  </>;
+}
