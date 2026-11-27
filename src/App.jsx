@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import LiquidEther from './components/LiquidEther.jsx';
 import { ThemeToggle, useTheme } from './theme.jsx';
 
@@ -15,16 +15,22 @@ const certifications = [
   '620d3fdd-170a-4685-9938-56081f9e7457',
 ];
 const artworks = [
-  { key: 'whales', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster · Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
-  { key: 'retro', alt: 'Retro computer desktop interface artwork', type: 'Digital composition · Photoshop', title: 'Retro Interface', description: 'A nostalgic desktop-inspired visual built around layered windows, texture, and a vintage digital aesthetic.' },
-  { key: 'coffee', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster · Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
-  { key: 'evolve', alt: 'Evolve magazine cover design', type: 'Editorial design · Photoshop', title: 'Evolve — Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
+  { key: 'whales', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster Â· Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
+  { key: 'retro', alt: 'Retro computer desktop interface artwork', type: 'Digital composition Â· Photoshop', title: 'Retro Interface', description: 'A nostalgic desktop-inspired visual built around layered windows, texture, and a vintage digital aesthetic.' },
+  { key: 'coffee', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster Â· Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
+  { key: 'evolve', alt: 'Evolve magazine cover design', type: 'Editorial design Â· Photoshop', title: 'Evolve â€” Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
 ];
 const videoEdits = [
   { title: 'Mataya-Taya Advertisement', type: 'Promotional edit', src: '/assets/videos/mataya-taya-advertisement.mp4' },
   { title: 'Monogram', type: 'Monogram Edit', src: '/assets/videos/9x13-framing.mp4' },
 ];
 
+const projects = [
+  { title: 'MYONAS WIREFRAME', type: 'Figma wireframe', href: 'https://www.figma.com/design/3uL5JdWcoii2ghinMESx5c/MYONAS-WORKOUT-WIREFRAME?node-id=0-1&t=iH1muNVhRCslhfDh-1' },
+  { title: 'KAHIDLAW CAFE WIREFRAME', type: 'Figma wireframe', href: 'https://www.figma.com/design/Rnl0Xk9lNxChvjvdZXdVsV/MOCKUP_KAHIDLAWCAFE?node-id=0-1&t=HdV8q09cgToTXAjA-1' },
+  { title: 'ARTA WIREFRAME', type: 'Figma wireframe', href: 'https://www.figma.com/design/H1GHoc3B0UYYr4XvDEswf6/ARTA-WIREFRAME?node-id=0-1&t=0l29HQ8Xp7vo8oN6-1' },
+  { title: 'IDETECT WIREFRAME', type: 'Figma wireframe', href: 'https://www.figma.com/design/MmFOx2QWDFwQLYZqaN905d/IDETECT-WIREFRAME?node-id=0-1&t=vgLi5RC4ykV6kyFP-1' },
+];
 function SectionHeading({ kicker, title, note }) {
   return <div className="section-head"><div><div className="kicker">{kicker}</div><h2>{title}</h2></div><p className="section-note">{note}</p></div>;
 }
@@ -62,10 +68,10 @@ function Hero({ theme }) {
         />
       </div>
       <div className="wrap">
-      <div className="eyebrow">Portfolio · Front End · Design · Editing</div>
+      <div className="eyebrow">Portfolio Â· Front End Â· Design Â· Editing</div>
       <h1>Vesti <span>Mercado</span></h1>
-      <p className="hero-copy">I’m a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
-      <div className="actions"><a className="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href={`mailto:${email}`}>Get in touch</a></div>
+      <p className="hero-copy">Iâ€™m a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
+      <div className="actions"><a className="button" href="#projects">Explore my work <span aria-hidden="true">â†—</span></a><a className="button secondary" href={`mailto:${email}`}>Get in touch</a></div>
       </div>
     </section>
   );
@@ -76,7 +82,7 @@ function About() {
     <section className="section" id="about"><div className="wrap">
       <SectionHeading kicker="A little about me" title="About & Skills" note="A quick overview of what I do and the tools I use." />
       <div className="about-grid">
-        <div className="about-text"><p>I’m interested in the details that make a digital experience feel clear, useful, and considered. My work sits across front end development, design, and editing.</p><p>More about my background: <span className="placeholder">[Add a short personal detail, focus, or area of interest.]</span></p></div>
+        <div className="about-text"><p>Iâ€™m interested in the details that make a digital experience feel clear, useful, and considered. My work sits across front end development, design, and editing.</p><p>More about my background: <span className="placeholder">[Add a short personal detail, focus, or area of interest.]</span></p></div>
         <div className="skill-groups" aria-label="Skills grouped by category">{skills.map(({ title, value }) => <article className="skill-group" key={title}><h3>{title}</h3><div className="tags"><span className="tag placeholder">{value}</span></div></article>)}</div>
       </div>
     </div></section>
@@ -86,11 +92,11 @@ function About() {
 function Projects() {
   return (
     <section className="section" id="projects"><div className="wrap">
-      <SectionHeading kicker="Selected work" title="Projects" note="A few examples of work, with the context and outcome behind each one." />
-      <div className="cards">{[1, 2].map((number) => <article className="card" key={number}>
-        <div className="card-top"><h3 className="placeholder">[Project title]</h3><span className="index">{String(number).padStart(2, '0')}</span></div>
-        <p><strong>Role / context:</strong> <span className="placeholder">[Add your role and context.]</span><br /><strong>What I did:</strong> <span className="placeholder">[Describe what you built or contributed.]</span><br /><strong>Outcome:</strong> <span className="placeholder">[Add a confirmed result, or remove this line.]</span></p>
-        <a className="button secondary" href="#contact">Project link to add ↗</a>
+      <SectionHeading kicker="Selected work" title="Projects" note="Figma wireframes and interface concepts." />
+      <div className="cards">{projects.map((project, index) => <article className="card" key={project.title}>
+        <div className="card-top"><div><span className="edit-type">{project.type}</span><h3>{project.title}</h3></div><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
+        <p>Project details: <span className="placeholder">[Add your contribution and project outcome.]</span></p>
+        <a className="button secondary" href={project.href} target="_blank" rel="noopener noreferrer">View Figma wireframe <span aria-hidden="true">↗</span></a>
       </article>)}</div>
     </div></section>
   );
@@ -145,9 +151,9 @@ function Certifications() {
       <SectionHeading kicker="Learning & credentials" title="Certifications" note="Use each link to verify the credential. Titles and dates need confirmation." />
       <div className="cards">{certifications.map((id, index) => <article className="card" key={id}>
         <div className="card-top"><h3>Cisco Networking Academy credential</h3><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
-        <div className="cert-meta">Issuer: Cisco Networking Academy · Date: <span className="placeholder">[Add issue date]</span></div>
+        <div className="cert-meta">Issuer: Cisco Networking Academy Â· Date: <span className="placeholder">[Add issue date]</span></div>
         <p>Credential title: <span className="placeholder">[Confirm certificate title]</span></p>
-        <a className="button secondary" href={`https://www.netacad.com/certificates/?issuanceId=${id}`} target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
+        <a className="button secondary" href={`https://www.netacad.com/certificates/?issuanceId=${id}`} target="_blank" rel="noopener noreferrer">Verify credential â†—</a>
       </article>)}</div>
     </div></section>
   );
@@ -161,7 +167,7 @@ function Contact() {
   }
   return (
     <section className="section" id="contact"><div className="wrap"><div className="contact-box">
-      <div><div className="kicker">Let’s connect</div><h2>Have a project in mind?</h2><p>Reach out by email. I’d be happy to hear from you.</p><a className="email" href={`mailto:${email}`}>{email}</a></div>
+      <div><div className="kicker">Letâ€™s connect</div><h2>Have a project in mind?</h2><p>Reach out by email. Iâ€™d be happy to hear from you.</p><a className="email" href={`mailto:${email}`}>{email}</a></div>
       <div className="contact-actions"><a className="button" href={`mailto:${email}`}>Send an email</a><button className="button secondary" type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email'}</button></div>
     </div></div></section>
   );
@@ -185,6 +191,6 @@ export default function App() {
   return <>
     <Navigation />
     <main><Hero theme={theme} /><About /><Projects /><WorksAndEdits /><VideoEdits /><Certifications /><Contact /></main>
-    <footer className="footer wrap"><span>© {new Date().getFullYear()} Vesti Mercado</span><a href="#home">Back to top ↑</a></footer>
+    <footer className="footer wrap"><span>Â© {new Date().getFullYear()} Vesti Mercado</span><a href="#home">Back to top â†‘</a></footer>
   </>;
 }
