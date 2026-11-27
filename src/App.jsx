@@ -26,12 +26,12 @@ const videoEdits = [
 ];
 
 const projects = [
-  { title: 'MYONAS WIREFRAME', kind: 'figma', type: 'Figma wireframe', href: 'https://www.figma.com/design/3uL5JdWcoii2ghinMESx5c/MYONAS-WORKOUT-WIREFRAME?node-id=0-1&t=iH1muNVhRCslhfDh-1' },
-  { title: 'KAHIDLAW CAFE WIREFRAME', kind: 'figma', type: 'Figma wireframe', href: 'https://www.figma.com/design/Rnl0Xk9lNxChvjvdZXdVsV/MOCKUP_KAHIDLAWCAFE?node-id=0-1&t=HdV8q09cgToTXAjA-1' },
-  { title: 'ARTA WIREFRAME', kind: 'figma', type: 'Figma wireframe', href: 'https://www.figma.com/design/H1GHoc3B0UYYr4XvDEswf6/ARTA-WIREFRAME?node-id=0-1&t=0l29HQ8Xp7vo8oN6-1' },
-  { title: 'IDETECT WIREFRAME', kind: 'figma', type: 'Figma wireframe', href: 'https://www.figma.com/design/MmFOx2QWDFwQLYZqaN905d/IDETECT-WIREFRAME?node-id=0-1&t=vgLi5RC4ykV6kyFP-1' },
-  { title: 'Mataya-Taya Spinoff', kind: 'game', type: 'Game · Windows & Android', description: 'A pixel-art endless runner inspired by Taya-Taya.', href: 'https://maeluis.itch.io/mataya-taya-spinoff' },
-  { title: "THE SMILE I DIDN'T MEAN TO SHOW", kind: 'game', type: 'Game · Windows & Android', description: 'A narrative simulation about a quiet girl and two very different boys.', href: 'https://maeluis.itch.io/tsidmts' },
+  { title: 'MYONAS WIREFRAME', kind: 'figma', type: 'Figma wireframe', image: '/assets/projects/myonas.jpg', alt: 'MYONAS workout concept cover with a monochrome fitness illustration.', href: 'https://www.figma.com/design/3uL5JdWcoii2ghinMESx5c/MYONAS-WORKOUT-WIREFRAME?node-id=0-1&t=iH1muNVhRCslhfDh-1' },
+  { title: 'KAHIDLAW CAFE WIREFRAME', kind: 'figma', type: 'Figma wireframe', image: '/assets/projects/kahidlaw.jpg', alt: 'Kahidlaw Cafe website concept with a dark cafe hero and editorial layout.', href: 'https://www.figma.com/design/Rnl0Xk9lNxChvjvdZXdVsV/MOCKUP_KAHIDLAWCAFE?node-id=0-1&t=HdV8q09cgToTXAjA-1' },
+  { title: 'ARTA WIREFRAME', kind: 'figma', type: 'Figma wireframe', image: '/assets/projects/arta.jpg', alt: 'ARTA anti-red-tape portal sign-in concept for Valenzuela City.', href: 'https://www.figma.com/design/H1GHoc3B0UYYr4XvDEswf6/ARTA-WIREFRAME?node-id=0-1&t=0l29HQ8Xp7vo8oN6-1' },
+  { title: 'IDETECT WIREFRAME', kind: 'figma', type: 'Figma wireframe', image: '/assets/projects/idetect.jpg', alt: 'IDETECT staff access card sign-in portal concept.', href: 'https://www.figma.com/design/MmFOx2QWDFwQLYZqaN905d/IDETECT-WIREFRAME?node-id=0-1&t=vgLi5RC4ykV6kyFP-1' },
+  { title: 'Mataya-Taya Spinoff', kind: 'game', type: 'Game · Windows & Android', image: '/assets/projects/mataya-taya-spinoff.png', alt: 'Pixel-art Mataya-Taya game screen with leaderboard and play and quit options.', description: 'A pixel-art endless runner inspired by Taya-Taya.', href: 'https://maeluis.itch.io/mataya-taya-spinoff' },
+  { title: "THE SMILE I DIDN'T MEAN TO SHOW", kind: 'game', type: 'Game · Windows & Android', image: '/assets/projects/the-smile-i-didnt-mean-to-show.png', alt: 'The Smile I Didn’t Mean to Show game menu over a sunset scene.', description: 'A narrative simulation about a quiet girl and two very different boys.', href: 'https://maeluis.itch.io/tsidmts' },
 ];
 function SectionHeading({ kicker, title, note }) {
   return <div className="section-head"><div><div className="kicker">{kicker}</div><h2>{title}</h2></div><p className="section-note">{note}</p></div>;
@@ -96,19 +96,11 @@ function Projects() {
     <section className="section" id="projects"><div className="wrap">
       <SectionHeading kicker="Selected work" title="Projects" note="Figma wireframes and games." />
       <div className="cards">{projects.map((project, index) => {
-        const previewUrl = project.kind === 'figma' ? new URL(project.href) : null;
-        if (previewUrl) {
-          previewUrl.hostname = 'embed.figma.com';
-          previewUrl.searchParams.delete('t');
-          previewUrl.searchParams.set('embed-host', 'vesti-portfolio');
-          previewUrl.searchParams.set('footer', 'false');
-          previewUrl.searchParams.set('theme', 'system');
-        }
         return <article className="card project-card" key={project.title}>
           <div className="card-top"><div><span className="edit-type">{project.type}</span><h3>{project.title}</h3></div><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
-          {previewUrl && <div className="project-preview">
-            <iframe src={previewUrl.href} title={`${project.title} Figma preview`} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-          </div>}
+          <a className={`project-preview${project.title === 'MYONAS WIREFRAME' ? ' project-preview--contain' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`}>
+            <img src={project.image} alt={project.alt} loading="lazy" />
+          </a>
           <p>{project.description || <>Project details: <span className="placeholder">[Add your contribution and project outcome.]</span></>}</p>
           <a className="button secondary" href={project.href} target="_blank" rel="noopener noreferrer">{project.kind === 'figma' ? 'Open Figma file' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>
         </article>;
