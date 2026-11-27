@@ -33,7 +33,7 @@ function Navigation() {
     <header className="topbar">
       <nav className="nav wrap" aria-label="Main navigation">
         <a className="brand" href="#home">VM<span aria-hidden="true">.</span><span className="sr-only"> Vesti Mercado</span></a>
-        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
+        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}<a href="/photography.html">Photography</a></div>
       </nav>
     </header>
   );

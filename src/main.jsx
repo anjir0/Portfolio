@@ -1,10 +1,14 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import Photography from './Photography.jsx';
 import '../styles.css';
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const Page = root.dataset.page === 'photography' ? Photography : App;
+
+createRoot(root).render(
   <React.StrictMode>
-    <App />
+    <Page />
   </React.StrictMode>,
 );
