@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import LiquidEther from './components/LiquidEther.jsx';
+import { ThemeToggle, useTheme } from './theme.jsx';
 
 const email = 'vmercado04052004@gmail.com';
 const skills = [
@@ -20,7 +22,7 @@ const artworks = [
 ];
 const videoEdits = [
   { title: 'Mataya-Taya Advertisement', type: 'Promotional edit', src: '/assets/videos/mataya-taya-advertisement.mp4' },
-  { title: '9X13 Framing', type: 'Video edit', src: '/assets/videos/9x13-framing.mp4' },
+  { title: 'Monogram', type: 'Monogram Edit', src: '/assets/videos/9x13-framing.mp4' },
 ];
 
 function SectionHeading({ kicker, title, note }) {
@@ -33,20 +35,39 @@ function Navigation() {
     <header className="topbar">
       <nav className="nav wrap" aria-label="Main navigation">
         <a className="brand" href="#home">VM<span aria-hidden="true">.</span><span className="sr-only"> Vesti Mercado</span></a>
-        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}<a href="/photography.html">Photography</a></div>
+        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}<a href="/photography.html">Photography</a><ThemeToggle /></div>
       </nav>
     </header>
   );
 }
 
-function Hero() {
+function Hero({ theme }) {
+  const light = theme === 'light';
   return (
-    <section className="hero" id="home"><div className="wrap">
+    <section className={`hero hero--${theme}`} id="home">
+      <div className="hero-liquid" aria-hidden="true">
+        <LiquidEther
+          colors={light ? ['#DDEBFF', '#6EAAFF', '#174FA5'] : ['#07101F', '#1767D2', '#C5E4FF']}
+          lightMode={light}
+          intensity={0.85}
+          mouseForce={16}
+          cursorSize={110}
+          persistence={0.78}
+          resolution={0.35}
+          autoDemo
+          autoSpeed={0.32}
+          autoIntensity={1.5}
+          maxDevicePixelRatio={1.35}
+          className="hero-liquid-canvas"
+        />
+      </div>
+      <div className="wrap">
       <div className="eyebrow">Portfolio · Front End · Design · Editing</div>
       <h1>Vesti <span>Mercado</span></h1>
       <p className="hero-copy">I’m a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
       <div className="actions"><a className="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href={`mailto:${email}`}>Get in touch</a></div>
-    </div></section>
+      </div>
+    </section>
   );
 }
 
@@ -147,6 +168,7 @@ function Contact() {
 }
 
 export default function App() {
+  const { theme } = useTheme();
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
@@ -162,7 +184,7 @@ export default function App() {
 
   return <>
     <Navigation />
-    <main><Hero /><About /><Projects /><WorksAndEdits /><VideoEdits /><Certifications /><Contact /></main>
+    <main><Hero theme={theme} /><About /><Projects /><WorksAndEdits /><VideoEdits /><Certifications /><Contact /></main>
     <footer className="footer wrap"><span>© {new Date().getFullYear()} Vesti Mercado</span><a href="#home">Back to top ↑</a></footer>
   </>;
 }

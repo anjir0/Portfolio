@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import Photography from './Photography.jsx';
+import { ThemeProvider } from './theme.jsx';
 import '../styles.css';
 
 const root = document.getElementById('root');
@@ -9,6 +10,6 @@ const Page = root.dataset.page === 'photography' ? Photography : App;
 
 createRoot(root).render(
   <React.StrictMode>
-    <Page />
+    <ThemeProvider><Page /></ThemeProvider>
   </React.StrictMode>,
 );
