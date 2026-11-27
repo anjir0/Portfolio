@@ -38,3 +38,8 @@ body{background:radial-gradient(ellipse at 12% 8%,rgba(115,154,65,.14),transpare
 .edit-info h3{margin:5px 0 0;font-size:1.15rem}.edit-number{color:var(--muted);font-size:.8rem}
 .edit-card>p{margin:9px 5px 7px;color:var(--muted);font-size:.9rem}
 @media(max-width:700px){.edit-grid{grid-template-columns:1fr;gap:16px}.edit-image{min-height:180px}}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.video-card{padding:14px}
+.video-player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:12px;background:#090c09}
+.video-card .edit-info{padding-top:17px}
+@media(max-width:700px){.video-grid{grid-template-columns:1fr;gap:16px}}
