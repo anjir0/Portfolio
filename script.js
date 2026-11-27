@@ -16,3 +16,23 @@
         observer.observe(item);
       });
     }
+
+
+/* Load the portfolio artwork previews from the compact image bundle. */
+(async () => {
+  try {
+    const response = await fetch('assets/edits/images.json');
+    if (!response.ok) throw new Error('Artwork bundle unavailable');
+    const artwork = await response.json();
+    document.querySelectorAll('[data-artwork]').forEach(link => {
+      const encoded = artwork[link.dataset.artwork];
+      if (!encoded) return;
+      const source = 'data:image/webp;base64,' + encoded;
+      link.href = source;
+      const image = link.querySelector('img');
+      if (image) image.src = source;
+    });
+  } catch (error) {
+    console.error('Could not load Works & Edits artwork:', error);
+  }
+})();
