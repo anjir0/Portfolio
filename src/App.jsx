@@ -18,6 +18,10 @@ const artworks = [
   { key: 'coffee', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster · Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
   { key: 'evolve', alt: 'Evolve magazine cover design', type: 'Editorial design · Photoshop', title: 'Evolve — Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
 ];
+const videoEdits = [
+  { title: 'Mataya-Taya Advertisement', type: 'Promotional edit', src: '/assets/videos/mataya-taya-advertisement.mp4' },
+  { title: '9X13 Framing', type: 'Video edit', src: '/assets/videos/9x13-framing.mp4' },
+];
 
 function SectionHeading({ kicker, title, note }) {
   return <div className="section-head"><div><div className="kicker">{kicker}</div><h2>{title}</h2></div><p className="section-note">{note}</p></div>;
@@ -103,13 +107,13 @@ function VideoEdits() {
   return (
     <section className="section video-edits-section" id="video-edits"><div className="wrap">
       <SectionHeading kicker="Motion & storytelling" title="Video Edits" note="Promotions, walkthroughs, and other video work." />
-      <div className="video-grid"><article className="edit-card video-card">
-        <video className="video-player" controls preload="none" playsInline aria-label="Mataya-Taya Advertisement video">
-          <source src="/assets/videos/mataya-taya-advertisement.mp4" type="video/mp4" />
-          Your browser does not support embedded video. <a href="/assets/videos/mataya-taya-advertisement.mp4">Open the video file</a>.
+      <div className="video-grid">{videoEdits.map((video, index) => <article className="edit-card video-card" key={video.src}>
+        <video className="video-player" controls preload="none" playsInline aria-label={`${video.title} video`}>
+          <source src={video.src} type="video/mp4" />
+          Your browser does not support embedded video. <a href={video.src}>Open the video file</a>.
         </video>
-        <div className="edit-info"><div><span className="edit-type">Promotional edit</span><h3>Mataya-Taya Advertisement</h3></div><span className="edit-number">01</span></div>
-      </article></div>
+        <div className="edit-info"><div><span className="edit-type">{video.type}</span><h3>{video.title}</h3></div><span className="edit-number">{String(index + 1).padStart(2, '0')}</span></div>
+      </article>)}</div>
     </div></section>
   );
 }
