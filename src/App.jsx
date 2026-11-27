@@ -93,11 +93,22 @@ function Projects() {
   return (
     <section className="section" id="projects"><div className="wrap">
       <SectionHeading kicker="Selected work" title="Projects" note="Figma wireframes and interface concepts." />
-      <div className="cards">{projects.map((project, index) => <article className="card" key={project.title}>
-        <div className="card-top"><div><span className="edit-type">{project.type}</span><h3>{project.title}</h3></div><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
-        <p>Project details: <span className="placeholder">[Add your contribution and project outcome.]</span></p>
-        <a className="button secondary" href={project.href} target="_blank" rel="noopener noreferrer">View Figma wireframe <span aria-hidden="true">↗</span></a>
-      </article>)}</div>
+      <div className="cards">{projects.map((project, index) => {
+        const previewUrl = new URL(project.href);
+        previewUrl.hostname = 'embed.figma.com';
+        previewUrl.searchParams.delete('t');
+        previewUrl.searchParams.set('embed-host', 'vesti-portfolio');
+        previewUrl.searchParams.set('footer', 'false');
+        previewUrl.searchParams.set('theme', 'system');
+        return <article className="card project-card" key={project.title}>
+          <div className="card-top"><div><span className="edit-type">{project.type}</span><h3>{project.title}</h3></div><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
+          <div className="project-preview">
+            <iframe src={previewUrl.href} title={`${project.title} Figma preview`} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          </div>
+          <p>Project details: <span className="placeholder">[Add your contribution and project outcome.]</span></p>
+          <a className="button secondary" href={project.href} target="_blank" rel="noopener noreferrer">Open Figma file <span aria-hidden="true">↗</span></a>
+        </article>;
+      })}</div>
     </div></section>
   );
 }
