@@ -81,25 +81,23 @@ function About() {
   );
 }
 
-function Projects() {
-  return (
-    <section className="section" id="projects"><div className="wrap">
-      <SectionHeading kicker="Selected work" title="Projects" note="Figma wireframes and games." />
-      <div className="cards">{projects.map((project, index) => {
+function ProjectCards({ items, compact = false }) {
+  return <div className={`cards portfolio-grid${compact ? ' portfolio-grid--compact' : ''}`}>{items.map((project, index) => {
         return <article className="card project-card" key={project.title}>
           <div className="card-top"><div><span className="edit-type">{project.type}</span><h3>{project.title}</h3></div><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
           <a className={`project-preview${project.title === 'MYONAS WIREFRAME' ? ' project-preview--contain' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title}`}>
             <img src={project.image} alt={project.alt} loading="lazy" />
           </a>
-          <p>{project.description || <>Project details: <span className="placeholder">[Add your contribution and project outcome.]</span></>}</p>
+          {project.description && <p>{project.description}</p>}
           <a className="button secondary" href={project.href} target="_blank" rel="noopener noreferrer">{project.kind === 'figma' ? 'Open Figma file' : 'View on itch.io'} <span aria-hidden="true">↗</span></a>
         </article>;
-      })}</div>
-    </div></section>
-  );
+  })}</div>;
 }
 
-function WorksAndEdits() {
+const workFilters = ['All work', 'UI/UX', 'Games', 'Graphic design', 'Video'];
+
+function Portfolio({ initialFilter = 'All work' }) {
+  const [filter, setFilter] = useState(initialFilter);
   const [artwork, setArtwork] = useState({});
   const masonryItems = useMemo(() => artworks
     .filter((item) => artwork[item.key])
@@ -121,44 +119,53 @@ function WorksAndEdits() {
   }, []);
 
   return (
-    <section className="section edits-section" id="edits"><div className="wrap">
-      <SectionHeading kicker="Visual experiments & creative work" title="Works & Edits" note="A selection of graphic design and Photoshop pieces exploring composition, typography, image editing, and visual storytelling." />
-      <div className="works-masonry-frame">
-        {masonryItems.length === artworks.length ? <Masonry
-          items={masonryItems}
-          columnWidth={260}
-          columns="auto"
-          gap={18}
-          radius={18}
-          animateFrom="bottom"
-          stagger={0.08}
-          duration={0.7}
-          blurToFocus
-          revealOnScroll
-          hoverEffect="tilt"
-          focusOnHover
-          captions="hover"
-          parallax={0.12}
-          lightbox
-          draggable
-          className="works-masonry"
-        /> : <div className="works-masonry-loading" role="status">Loading artwork...</div>}
+    <section className="section portfolio-section" id="portfolio"><div className="wrap">
+      <SectionHeading kicker="Selected work" title="Portfolio" note="Interfaces, games, visual design, and video work in one place." />
+      <div className="work-filters" role="group" aria-label="Filter portfolio by category">
+        {workFilters.map((item) => <button type="button" key={item} className={`work-filter${filter === item ? ' is-active' : ''}`} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
       </div>
-    </div></section>
-  );
-}
-
-function VideoEdits() {
-  return (
-    <section className="section video-edits-section" id="video-edits"><div className="wrap">
-      <SectionHeading kicker="Motion & storytelling" title="Video Edits" note="Promotions, walkthroughs, and other video work." />
-      <div className="video-grid">{videoEdits.map((video, index) => <article className="edit-card video-card" key={video.src}>
+      {(filter === 'All work' || filter === 'UI/UX') && <section className="work-category" aria-labelledby="work-ui-title">
+        <div className="work-category-heading"><h3 id="work-ui-title">UI/UX & wireframes</h3><span>{projects.filter((item) => item.kind === 'figma').length} projects</span></div>
+        <ProjectCards items={projects.filter((item) => item.kind === 'figma')} compact />
+      </section>}
+      {(filter === 'All work' || filter === 'Games') && <section className="work-category" aria-labelledby="work-games-title">
+        <div className="work-category-heading"><h3 id="work-games-title">Games</h3><span>{projects.filter((item) => item.kind === 'game').length} projects</span></div>
+        <ProjectCards items={projects.filter((item) => item.kind === 'game')} compact />
+      </section>}
+      {(filter === 'All work' || filter === 'Graphic design') && <section className="work-category" aria-labelledby="work-design-title">
+        <div className="work-category-heading"><h3 id="work-design-title">Graphic design & edits</h3><span>{artworks.length} pieces</span></div>
+        <div className="works-masonry-frame">
+          {masonryItems.length === artworks.length ? <Masonry
+            items={masonryItems}
+            columnWidth={250}
+            columns="auto"
+            gap={14}
+            radius={16}
+            animateFrom="bottom"
+            stagger={0.06}
+            duration={0.65}
+            blurToFocus
+            revealOnScroll
+            hoverEffect="tilt"
+            focusOnHover
+            captions="hover"
+            parallax={0.1}
+            lightbox
+            draggable
+            className="works-masonry"
+          /> : <div className="works-masonry-loading" role="status">Loading artwork...</div>}
+        </div>
+      </section>}
+      {(filter === 'All work' || filter === 'Video') && <section className="work-category" aria-labelledby="work-video-title">
+        <div className="work-category-heading"><h3 id="work-video-title">Video edits</h3><span>{videoEdits.length} videos</span></div>
+        <div className="video-grid">{videoEdits.map((video, index) => <article className="edit-card video-card" key={video.src}>
         <video className="video-player" controls preload="none" playsInline aria-label={`${video.title} video`}>
           <source src={video.src} type="video/mp4" />
           Your browser does not support embedded video. <a href={video.src}>Open the video file</a>.
         </video>
         <div className="edit-info"><div><span className="edit-type">{video.type}</span><h3>{video.title}</h3></div><span className="edit-number">{String(index + 1).padStart(2, '0')}</span></div>
       </article>)}</div>
+      </section>}
     </div></section>
   );
 }
@@ -194,11 +201,9 @@ function Contact() {
 function HomeLinks() {
   const pages = [
     { href: '/about.html', title: 'About & Skills', detail: 'Background, focus, and skills.' },
-    { href: '/projects.html', title: 'Projects', detail: 'Wireframes and game projects.' },
-    { href: '/works.html', title: 'Works & Edits', detail: 'Browse the animated artwork carousel.' },
-    { href: '/video.html', title: 'Video Edits', detail: 'Promotions and video work.' },
-    { href: '/certifications.html', title: 'Certifications', detail: 'Open credentials to verify them.' },
+    { href: '/projects.html', title: 'Portfolio', detail: 'Browse interface, game, design, and video work.' },
     { href: '/photography.html', title: 'Photography', detail: 'Explore the photography gallery.' },
+    { href: '/certifications.html', title: 'Certifications', detail: 'Open credentials to verify them.' },
   ];
   return <section className="section home-pages"><div className="wrap">
     <SectionHeading kicker="Explore the portfolio" title="Choose a page" note="Jump into the area you want to explore." />
@@ -228,9 +233,9 @@ export default function App({ page = 'home' }) {
   const pageContent = {
     home: <><Hero theme={theme} /><HomeLinks /></>,
     about: <About />,
-    projects: <Projects />,
-    works: <WorksAndEdits />,
-    video: <VideoEdits />,
+    projects: <Portfolio />,
+    works: <Portfolio initialFilter="Graphic design" />,
+    video: <Portfolio initialFilter="Video" />,
     certifications: <Certifications />,
     contact: <Contact />,
   }[page] ?? <><Hero theme={theme} /><HomeLinks /></>;
