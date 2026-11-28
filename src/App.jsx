@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import LiquidEther from './components/LiquidEther.jsx';
-import DepthCarousel from './components/DepthCarousel.jsx';
+import Masonry from './components/Masonry.jsx';
 import { useTheme } from './theme.jsx';
 import Navigation from './Navigation.jsx';
 
@@ -101,11 +101,16 @@ function Projects() {
 
 function WorksAndEdits() {
   const [artwork, setArtwork] = useState({});
-  const [activeArtworkIndex, setActiveArtworkIndex] = useState(0);
-  const carouselItems = useMemo(() => artworks
+  const masonryItems = useMemo(() => artworks
     .filter((item) => artwork[item.key])
-    .map((item) => ({ image: `data:image/webp;base64,${artwork[item.key]}`, alt: item.alt })), [artwork]);
-  const handleArtworkChange = useCallback((index) => setActiveArtworkIndex(index), []);
+    .map((item) => ({
+      id: item.key,
+      img: `data:image/webp;base64,${artwork[item.key]}`,
+      title: item.title,
+      description: item.description,
+      alt: item.alt,
+    })), [artwork]);
+
   useEffect(() => {
     let active = true;
     fetch('/assets/edits/images.json')
@@ -118,30 +123,27 @@ function WorksAndEdits() {
   return (
     <section className="section edits-section" id="edits"><div className="wrap">
       <SectionHeading kicker="Visual experiments & creative work" title="Works & Edits" note="A selection of graphic design and Photoshop pieces exploring composition, typography, image editing, and visual storytelling." />
-      <div className="works-carousel-frame">
-        {carouselItems.length === artworks.length ? <DepthCarousel
-          items={carouselItems}
-          depth={190}
-          spread={0}
-          tilt={22}
-          tiltDirection="left"
-          perspective={1400}
-          visibleCards={4}
-          falloff={0.11}
-          blur={6}
-          autoplay
-          autoplayDelay={4200}
-          loop
-          cardWidth={350}
-          cardHeight={390}
-          onChange={handleArtworkChange}
-          className="works-depth-carousel"
-        /> : <div className="works-carousel-loading" role="status">Loading artwork…</div>}
+      <div className="works-masonry-frame">
+        {masonryItems.length === artworks.length ? <Masonry
+          items={masonryItems}
+          columnWidth={260}
+          columns="auto"
+          gap={18}
+          radius={18}
+          animateFrom="bottom"
+          stagger={0.08}
+          duration={0.7}
+          blurToFocus
+          revealOnScroll
+          hoverEffect="tilt"
+          focusOnHover
+          captions="hover"
+          parallax={0.12}
+          lightbox
+          draggable
+          className="works-masonry"
+        /> : <div className="works-masonry-loading" role="status">Loading artwork...</div>}
       </div>
-      {artworks[activeArtworkIndex] && <article className="edit-card works-feature">
-        <div className="edit-info"><div><span className="edit-type">{artworks[activeArtworkIndex].type}</span><h3>{artworks[activeArtworkIndex].title}</h3></div><span className="edit-number">{String(activeArtworkIndex + 1).padStart(2, '0')} / {String(artworks.length).padStart(2, '0')}</span></div>
-        <p>{artworks[activeArtworkIndex].description}</p>
-      </article>}
     </div></section>
   );
 }
