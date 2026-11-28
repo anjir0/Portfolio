@@ -110,3 +110,8 @@ button:focus-visible,a:focus-visible{outline-color:var(--accent)}
 .portfolio-grid--compact .card .button{min-height:36px;padding-inline:13px;font-size:.78rem}
 .work-filters button:focus-visible{outline-color:var(--accent);outline-offset:3px}
 @media(max-width:700px){.portfolio-section{padding-top:42px}.work-filters{gap:6px;margin-bottom:20px;padding:6px;border-radius:15px}.work-filter{min-height:36px;padding:0 11px;font-size:.8rem}.work-category+.work-category{margin-top:24px;padding-top:19px}.portfolio-grid--compact .project-preview{aspect-ratio:16/9}}
+
+/* Vesti Mercado monogram */
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:.9rem;white-space:nowrap}
+.brand img{display:block;width:40px;height:36px;object-fit:contain;flex:0 0 auto}
+:root[data-theme="dark"] .brand img{filter:invert(1)}
