@@ -14,9 +14,9 @@ export default function Navigation({ page }) {
   return (
     <header className="topbar">
       <nav className="nav wrap" aria-label="Main navigation">
-        <a className="brand" href="/" aria-label="Vesti Mercado home">
+        <a className="brand" href="/" aria-label="IT'sev home">
           <img src="/assets/brand/vesti-monogram.png" alt="" />
-          <span>Vesti Mercado</span>
+          <span>IT'sev</span>
         </a>
         <div className="navlinks">
           {links.map((link) => <a key={link.page} href={link.href} aria-current={currentPage === link.page ? 'page' : undefined}>{link.label}</a>)}
