@@ -1,5 +1,6 @@
 import AccordionGallery from './components/AccordionGallery.jsx';
-import { ThemeToggle, useTheme } from './theme.jsx';
+import { useTheme } from './theme.jsx';
+import Navigation from './Navigation.jsx';
 
 const photos = [
   { image: '/assets/photography/evening-light.jpg', label: 'Evening Light', alt: 'Orange sunset over a busy street with power lines, trees, and vehicles.' },
@@ -16,12 +17,7 @@ export default function Photography() {
   const { theme } = useTheme();
   return (
     <div className="photography-page" id="top">
-      <header className="topbar">
-        <nav className="nav wrap" aria-label="Photography navigation">
-          <a className="brand" href="/">VM<span aria-hidden="true">.</span><span className="sr-only"> Vesti Mercado</span></a>
-          <div className="navlinks"><a href="/">Portfolio</a><a href="/#edits">Works &amp; Edits</a><a href="/#video-edits">Video Edits</a><a href="#top" aria-current="page">Photography</a><ThemeToggle /></div>
-        </nav>
-      </header>
+      <Navigation page="photography" />
       <main>
         <section className="photo-hero">
           <div className="wrap">

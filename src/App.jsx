@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import LiquidEther from './components/LiquidEther.jsx';
 import DepthCarousel from './components/DepthCarousel.jsx';
-import { ThemeToggle, useTheme } from './theme.jsx';
+import { useTheme } from './theme.jsx';
+import Navigation from './Navigation.jsx';
 
 const email = 'vmercado04052004@gmail.com';
 const skills = [
@@ -38,18 +39,6 @@ function SectionHeading({ kicker, title, note }) {
   return <div className="section-head"><div><div className="kicker">{kicker}</div><h2>{title}</h2></div><p className="section-note">{note}</p></div>;
 }
 
-function Navigation() {
-  const links = [['about', 'About & Skills'], ['projects', 'Projects'], ['edits', 'Works & Edits'], ['video-edits', 'Video Edits'], ['certifications', 'Certifications'], ['contact', 'Contact']];
-  return (
-    <header className="topbar">
-      <nav className="nav wrap" aria-label="Main navigation">
-        <a className="brand" href="#home">VM<span aria-hidden="true">.</span><span className="sr-only"> Vesti Mercado</span></a>
-        <div className="navlinks">{links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}<a href="/photography.html">Photography</a><ThemeToggle /></div>
-      </nav>
-    </header>
-  );
-}
-
 function Hero({ theme }) {
   const light = theme === 'light';
   return (
@@ -74,7 +63,7 @@ function Hero({ theme }) {
       <div className="eyebrow">Portfolio · Front End · Design · Editing</div>
       <h1>Vesti <span>Mercado</span></h1>
       <p className="hero-copy">I'm a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
-      <div className="actions"><a className="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href={`mailto:${email}`}>Get in touch</a></div>
+      <div className="actions"><a className="button" href="/projects.html">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href="/contact.html">Get in touch</a></div>
       </div>
     </section>
   );
@@ -200,7 +189,26 @@ function Contact() {
   );
 }
 
-export default function App() {
+function HomeLinks() {
+  const pages = [
+    { href: '/about.html', title: 'About & Skills', detail: 'Background, focus, and skills.' },
+    { href: '/projects.html', title: 'Projects', detail: 'Wireframes and game projects.' },
+    { href: '/works.html', title: 'Works & Edits', detail: 'Browse the animated artwork carousel.' },
+    { href: '/video.html', title: 'Video Edits', detail: 'Promotions and video work.' },
+    { href: '/certifications.html', title: 'Certifications', detail: 'Open credentials to verify them.' },
+    { href: '/photography.html', title: 'Photography', detail: 'Explore the photography gallery.' },
+  ];
+  return <section className="section home-pages"><div className="wrap">
+    <SectionHeading kicker="Explore the portfolio" title="Choose a page" note="Jump into the area you want to explore." />
+    <div className="cards">{pages.map((item, index) => <a className="card home-page-card" href={item.href} key={item.href}>
+      <div className="card-top"><h3>{item.title}</h3><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
+      <p>{item.detail}</p><span className="home-page-link">Explore page <span aria-hidden="true">↗</span></span>
+    </a>)}</div>
+    <div className="home-contact-link"><span>Want to get in touch?</span><a className="button secondary" href="/contact.html">Contact Vesti</a></div>
+  </div></section>;
+}
+
+export default function App({ page = 'home' }) {
   const { theme } = useTheme();
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
@@ -215,9 +223,19 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  const pageContent = {
+    home: <><Hero theme={theme} /><HomeLinks /></>,
+    about: <About />,
+    projects: <Projects />,
+    works: <WorksAndEdits />,
+    video: <VideoEdits />,
+    certifications: <Certifications />,
+    contact: <Contact />,
+  }[page] ?? <><Hero theme={theme} /><HomeLinks /></>;
+
   return <>
-    <Navigation />
-    <main><Hero theme={theme} /><About /><Projects /><WorksAndEdits /><VideoEdits /><Certifications /><Contact /></main>
-    <footer className="footer wrap"><span>© {new Date().getFullYear()} Vesti Mercado</span><a href="#home">Back to top ↑</a></footer>
+    <Navigation page={page} />
+    <main>{pageContent}</main>
+    <footer className="footer wrap"><span>© {new Date().getFullYear()} Vesti Mercado</span><a href="/">Back to home ↑</a></footer>
   </>;
 }

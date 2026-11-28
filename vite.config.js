@@ -11,6 +11,12 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: resolve(root, 'index.html'),
+        about: resolve(root, 'about.html'),
+        projects: resolve(root, 'projects.html'),
+        works: resolve(root, 'works.html'),
+        video: resolve(root, 'video.html'),
+        certifications: resolve(root, 'certifications.html'),
+        contact: resolve(root, 'contact.html'),
         photography: resolve(root, 'photography.html'),
       },
     },
