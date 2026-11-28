@@ -17,10 +17,10 @@ const certifications = [
   '620d3fdd-170a-4685-9938-56081f9e7457',
 ];
 const artworks = [
-  { key: 'whales', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster · Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
-  { key: 'retro', alt: 'Retro computer desktop interface artwork', type: 'Digital composition · Photoshop', title: 'Retro Interface', description: 'A nostalgic desktop-inspired visual built around layered windows, texture, and a vintage digital aesthetic.' },
-  { key: 'coffee', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster · Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
-  { key: 'evolve', alt: 'Evolve magazine cover design', type: 'Editorial design · Photoshop', title: 'Evolve — Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
+  { key: 'whales', image: '/assets/edits/save-the-whales.jpg', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster · Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
+  { key: 'retro', image: '/assets/edits/retro-interface.jpg', alt: 'Retro computer desktop interface artwork', type: 'Digital composition · Photoshop', title: 'Retro Interface', description: 'A nostalgic desktop-inspired visual built around layered windows, texture, and a vintage digital aesthetic.' },
+  { key: 'coffee', image: '/assets/edits/grab-your-caffeine.png', alt: 'Grab Your Caffeine promotional coffee poster', type: 'Promotional poster · Photoshop', title: 'Grab Your Caffeine', description: 'A coffee-themed promotional layout using bold display type, warm tones, and product imagery.' },
+  { key: 'evolve', image: '/assets/edits/evolve-magazine.jpg', alt: 'Evolve magazine cover design', type: 'Editorial design · Photoshop', title: 'Evolve — Magazine Cover', description: 'An editorial cover concept combining portrait photography, strong typography, and a vibrant color palette.' },
 ];
 const videoEdits = [
   { title: 'Mataya-Taya Advertisement', type: 'Promotional edit', src: '/assets/videos/mataya-taya-advertisement.mp4' },
@@ -98,25 +98,14 @@ const workFilters = ['All work', 'UI/UX', 'Games', 'Graphic design', 'Video'];
 
 function Portfolio({ initialFilter = 'All work' }) {
   const [filter, setFilter] = useState(initialFilter);
-  const [artwork, setArtwork] = useState({});
   const masonryItems = useMemo(() => artworks
-    .filter((item) => artwork[item.key])
     .map((item) => ({
       id: item.key,
-      img: `data:image/webp;base64,${artwork[item.key]}`,
+      img: item.image,
       title: item.title,
       description: item.description,
       alt: item.alt,
-    })), [artwork]);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/assets/edits/images.json')
-      .then((response) => { if (!response.ok) throw new Error('Artwork bundle unavailable'); return response.json(); })
-      .then((data) => { if (active) setArtwork(data); })
-      .catch((error) => console.error('Could not load Works & Edits artwork:', error));
-    return () => { active = false; };
-  }, []);
+    })), []);
 
   return (
     <section className="section portfolio-section" id="portfolio"><div className="wrap">
@@ -135,7 +124,7 @@ function Portfolio({ initialFilter = 'All work' }) {
       {(filter === 'All work' || filter === 'Graphic design') && <section className="work-category" aria-labelledby="work-design-title">
         <div className="work-category-heading"><h3 id="work-design-title">Graphic design & edits</h3><span>{artworks.length} pieces</span></div>
         <div className="works-masonry-frame">
-          {masonryItems.length === artworks.length ? <Masonry
+          <Masonry
             items={masonryItems}
             columnWidth={250}
             columns="auto"
@@ -153,7 +142,7 @@ function Portfolio({ initialFilter = 'All work' }) {
             lightbox
             draggable
             className="works-masonry"
-          /> : <div className="works-masonry-loading" role="status">Loading artwork...</div>}
+          />
         </div>
       </section>}
       {(filter === 'All work' || filter === 'Video') && <section className="work-category" aria-labelledby="work-video-title">
