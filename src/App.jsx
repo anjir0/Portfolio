@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import LiquidEther from './components/LiquidEther.jsx';
+import DepthCarousel from './components/DepthCarousel.jsx';
 import { ThemeToggle, useTheme } from './theme.jsx';
 
 const email = 'vmercado04052004@gmail.com';
@@ -111,6 +112,11 @@ function Projects() {
 
 function WorksAndEdits() {
   const [artwork, setArtwork] = useState({});
+  const [activeArtworkIndex, setActiveArtworkIndex] = useState(0);
+  const carouselItems = useMemo(() => artworks
+    .filter((item) => artwork[item.key])
+    .map((item) => ({ image: `data:image/webp;base64,${artwork[item.key]}`, alt: item.alt })), [artwork]);
+  const handleArtworkChange = useCallback((index) => setActiveArtworkIndex(index), []);
   useEffect(() => {
     let active = true;
     fetch('/assets/edits/images.json')
@@ -123,16 +129,30 @@ function WorksAndEdits() {
   return (
     <section className="section edits-section" id="edits"><div className="wrap">
       <SectionHeading kicker="Visual experiments & creative work" title="Works & Edits" note="A selection of graphic design and Photoshop pieces exploring composition, typography, image editing, and visual storytelling." />
-      <div className="edit-grid">{artworks.map((item, index) => {
-        const src = artwork[item.key] ? `data:image/webp;base64,${artwork[item.key]}` : undefined;
-        return <article className="edit-card" key={item.key}>
-          <a className="edit-image" href={src ?? '#edits'} target={src ? '_blank' : undefined} rel={src ? 'noopener noreferrer' : undefined} aria-label={`Open ${item.title}`}>
-            {src && <img src={src} alt={item.alt} loading="lazy" />}
-          </a>
-          <div className="edit-info"><div><span className="edit-type">{item.type}</span><h3>{item.title}</h3></div><span className="edit-number">{String(index + 1).padStart(2, '0')}</span></div>
-          <p>{item.description}</p>
-        </article>;
-      })}</div>
+      <div className="works-carousel-frame">
+        {carouselItems.length === artworks.length ? <DepthCarousel
+          items={carouselItems}
+          depth={190}
+          spread={0}
+          tilt={22}
+          tiltDirection="left"
+          perspective={1400}
+          visibleCards={4}
+          falloff={0.11}
+          blur={6}
+          autoplay
+          autoplayDelay={4200}
+          loop
+          cardWidth={350}
+          cardHeight={390}
+          onChange={handleArtworkChange}
+          className="works-depth-carousel"
+        /> : <div className="works-carousel-loading" role="status">Loading artwork…</div>}
+      </div>
+      {artworks[activeArtworkIndex] && <article className="edit-card works-feature">
+        <div className="edit-info"><div><span className="edit-type">{artworks[activeArtworkIndex].type}</span><h3>{artworks[activeArtworkIndex].title}</h3></div><span className="edit-number">{String(activeArtworkIndex + 1).padStart(2, '0')} / {String(artworks.length).padStart(2, '0')}</span></div>
+        <p>{artworks[activeArtworkIndex].description}</p>
+      </article>}
     </div></section>
   );
 }
