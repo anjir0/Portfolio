@@ -2,15 +2,14 @@ import { ThemeToggle } from './theme.jsx';
 
 const links = [
   { page: 'home', href: '/', label: 'Home' },
-  { page: 'portfolio', href: '/projects.html', label: 'Portfolio' },
-  { page: 'photography', href: '/photography.html', label: 'Photography' },
+  { page: 'projects', href: '/projects.html', label: 'Projects' },
   { page: 'about', href: '/about.html', label: 'About' },
   { page: 'certifications', href: '/certifications.html', label: 'Credentials' },
   { page: 'contact', href: '/contact.html', label: 'Contact' },
 ];
 
 export default function Navigation({ page }) {
-  const currentPage = ['projects', 'works', 'video'].includes(page) ? 'portfolio' : page;
+  const currentPage = ['works', 'video'].includes(page) ? 'projects' : page;
   return (
     <header className="topbar">
       <nav className="nav wrap" aria-label="Main navigation">

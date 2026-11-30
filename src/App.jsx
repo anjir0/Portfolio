@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import LiquidEther from './components/LiquidEther.jsx';
 import Masonry from './components/Masonry.jsx';
+import AccordionGallery from './components/AccordionGallery.jsx';
 import { useTheme } from './theme.jsx';
 import Navigation from './Navigation.jsx';
 
@@ -11,9 +12,9 @@ const skillGroups = [
   { title: 'UI/UX & Creative', icon: '✎', items: ['Wireframing', 'Prototyping', 'Visual Design', 'Responsive Design', 'Video Editing', 'Motion Graphics'] },
 ];
 const toolGroups = [
-  { title: 'Development & Documentation Tools', icon: '〈/〉', items: ['Microsoft Visual Studio Code', 'PyCharm', 'Expo Go', 'MySQL Workbench', 'draw.io', 'Vercel'] },
+  { title: 'Development & Documentation Tools', icon: '〈/〉', items: ['Microsoft Visual Studio Code', 'MySQL Workbench', 'draw.io', 'Vercel'] },
   { title: 'Design & Creative Tools', icon: '◈', items: ['Figma', 'Canva', 'Adobe After Effects'] },
-  { title: 'Productivity & Collaboration Tools', icon: '▤', items: ['Google Workspace', 'Microsoft Office Suite', 'Zoom', 'Google Meet', 'Microsoft Teams'] },
+  { title: 'Productivity & Collaboration Tools', icon: '▤', items: ['Google Workspace',  'Zoom', 'Google Meet', 'Microsoft Teams'] },
 ];
 const certifications = [
   '2658c064-622a-4035-9809-eed80e25598f',
@@ -30,6 +31,16 @@ const artworks = [
 const videoEdits = [
   { title: 'Mataya-Taya Advertisement', type: 'Promotional edit', src: '/assets/videos/mataya-taya-advertisement.mp4' },
   { title: 'Monogram', type: 'Monogram Edit', src: '/assets/videos/9x13-framing.mp4' },
+];
+const photos = [
+  { image: '/assets/photography/evening-light.jpg', label: 'Evening Light', alt: 'Orange sunset over a busy street with power lines, trees, and vehicles.' },
+  { image: '/assets/photography/curved-architecture.jpg', label: 'Curved Architecture', alt: 'Curved modern building silhouetted against a soft dusk sky.' },
+  { image: '/assets/photography/afterglow.jpg', label: 'Afterglow', alt: 'Warm orange evening sky above a shopping street and parked cars.' },
+  { image: '/assets/photography/neon-facade.jpg', label: 'Neon Facade', alt: 'Geometric building facade filled with colorful neon signs at night.' },
+  { image: '/assets/photography/recaffeinate.jpg', label: 'Recaffeinate', alt: 'Cafe storefront glowing warmly at night, partly framed by a large leaf.' },
+  { image: '/assets/photography/city-in-monochrome.jpg', label: 'City in Monochrome', alt: 'Black-and-white view of city buildings and traffic from above.' },
+  { image: '/assets/photography/camera-wall.jpg', label: 'Camera Wall', alt: 'Collection of vintage cameras displayed against a bright textured wall.' },
+  { image: '/assets/photography/ferris-wheel-lights.jpg', label: 'Ferris Wheel Lights', alt: 'Ferris wheel lit with vivid purple and blue lights against the night sky.' },
 ];
 
 const projects = [
@@ -108,10 +119,11 @@ function ProjectCards({ items, compact = false }) {
   })}</div>;
 }
 
-const workFilters = ['All work', 'UI/UX', 'Games', 'Graphic design', 'Video'];
+const workFilters = ['All work', 'UI/UX', 'Games', 'Graphic design', 'Photography', 'Video'];
 
-function Portfolio({ initialFilter = 'All work' }) {
+function Projects({ initialFilter = 'All work' }) {
   const [filter, setFilter] = useState(initialFilter);
+  const { theme } = useTheme();
   const masonryItems = useMemo(() => artworks
     .map((item) => ({
       id: item.key,
@@ -123,8 +135,8 @@ function Portfolio({ initialFilter = 'All work' }) {
 
   return (
     <section className="section portfolio-section" id="portfolio"><div className="wrap">
-      <SectionHeading kicker="Selected work" title="Portfolio" note="Interfaces, games, visual design, and video work in one place." />
-      <div className="work-filters" role="group" aria-label="Filter portfolio by category">
+      <SectionHeading kicker="Selected work" title="Projects" note="Interfaces, games, visual design, photography, and video work in one place." />
+      <div className="work-filters" role="group" aria-label="Filter projects by category">
         {workFilters.map((item) => <button type="button" key={item} className={`work-filter${filter === item ? ' is-active' : ''}`} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>)}
       </div>
       {(filter === 'All work' || filter === 'UI/UX') && <section className="work-category" aria-labelledby="work-ui-title">
@@ -158,6 +170,21 @@ function Portfolio({ initialFilter = 'All work' }) {
             className="works-masonry"
           />
         </div>
+      </section>}
+      {(filter === 'All work' || filter === 'Photography') && <section className="work-category" id="photography" aria-labelledby="work-photography-title">
+        <div className="work-category-heading"><h3 id="work-photography-title">Photography</h3><span>{photos.length} photos</span></div>
+        <AccordionGallery
+          items={photos}
+          accentColor={theme === 'light' ? '#155fb8' : '#71b5ff'}
+          defaultIndex={2}
+          expandRatio={0.52}
+          trigger="hover"
+          height={460}
+          gap={10}
+          radius={16}
+          className="photography-accordion"
+        />
+        <p className="gallery-hint">Hover, focus, or tap a frame to explore each photograph.</p>
       </section>}
       {(filter === 'All work' || filter === 'Video') && <section className="work-category" aria-labelledby="work-video-title">
         <div className="work-category-heading"><h3 id="work-video-title">Video edits</h3><span>{videoEdits.length} videos</span></div>
@@ -204,8 +231,7 @@ function Contact() {
 function HomeLinks() {
   const pages = [
     { href: '/about.html', title: 'About & Skills', detail: 'Background, focus, and skills.' },
-    { href: '/projects.html', title: 'Portfolio', detail: 'Browse interface, game, design, and video work.' },
-    { href: '/photography.html', title: 'Photography', detail: 'Explore the photography gallery.' },
+    { href: '/projects.html', title: 'Projects', detail: 'Browse interface, game, design, video, and photography work.' },
     { href: '/certifications.html', title: 'Certifications', detail: 'Open credentials to verify them.' },
   ];
   return <section className="section home-pages"><div className="wrap">
@@ -236,9 +262,9 @@ export default function App({ page = 'home' }) {
   const pageContent = {
     home: <><Hero theme={theme} /><HomeLinks /></>,
     about: <About />,
-    projects: <Portfolio />,
-    works: <Portfolio initialFilter="Graphic design" />,
-    video: <Portfolio initialFilter="Video" />,
+    projects: <Projects />,
+    works: <Projects initialFilter="Graphic design" />,
+    video: <Projects initialFilter="Video" />,
     certifications: <Certifications />,
     contact: <Contact />,
   }[page] ?? <><Hero theme={theme} /><HomeLinks /></>;
