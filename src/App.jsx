@@ -17,10 +17,10 @@ const toolGroups = [
   { title: 'Productivity & Collaboration Tools', icon: '▤', items: ['Google Workspace',  'Zoom', 'Google Meet', 'Microsoft Teams'] },
 ];
 const certifications = [
-  '2658c064-622a-4035-9809-eed80e25598f',
-  '0830b470-0e6f-4f9a-a25c-fb3634ab3449',
-  'e65caeb2-e63d-4a90-a8a3-6c1632f7603c',
-  '620d3fdd-170a-4685-9938-56081f9e7457',
+  { id: '620d3fdd-170a-4685-9938-56081f9e7457', title: 'Networking Basics', date: 'May 8, 2025' },
+  { id: '0830b470-0e6f-4f9a-a25c-fb3634ab3449', title: 'Networking Devices and Initial Configuration', date: 'May 20, 2025' },
+  { id: '2658c064-622a-4035-9809-eed80e25598f', title: 'Network Addressing and Basic Troubleshooting', date: 'May 20, 2025' },
+  { id: 'e65caeb2-e63d-4a90-a8a3-6c1632f7603c', title: 'Network Support and Security', date: 'May 20, 2025' },
 ];
 const artworks = [
   { key: 'whales', image: '/assets/edits/save-the-whales.jpg', alt: 'Save the Whales environmental awareness poster', type: 'Environmental poster · Photoshop', title: 'Save the Whales', description: 'An awareness-focused composition highlighting ocean pollution through visual contrast and impactful typography.' },
@@ -203,11 +203,10 @@ function Projects({ initialFilter = 'All work' }) {
 function Certifications() {
   return (
     <section className="section" id="certifications"><div className="wrap">
-      <SectionHeading kicker="Learning & credentials" title="Certifications" note="Use each link to verify the credential. Titles and dates need confirmation." />
-      <div className="cards">{certifications.map((id, index) => <article className="card" key={id}>
-        <div className="card-top"><h3>Cisco Networking Academy credential</h3><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
-        <div className="cert-meta">Issuer: Cisco Networking Academy · Date: <span className="placeholder">[Add issue date]</span></div>
-        <p>Credential title: <span className="placeholder">[Confirm certificate title]</span></p>
+      <SectionHeading kicker="Learning & credentials" title="Certifications" note="Cisco Networking Academy course certificates completed in May 2025." />
+      <div className="cards">{certifications.map(({ id, title, date }, index) => <article className="card" key={id}>
+        <div className="card-top"><h3>{title}</h3><span className="index">{String(index + 1).padStart(2, '0')}</span></div>
+        <div className="cert-meta">Cisco Networking Academy · Completed {date}</div>
         <a className="button secondary" href={`https://www.netacad.com/certificates/?issuanceId=${id}`} target="_blank" rel="noopener noreferrer">Verify credential ↗</a>
       </article>)}</div>
     </div></section>
