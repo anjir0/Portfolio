@@ -5,10 +5,15 @@ import { useTheme } from './theme.jsx';
 import Navigation from './Navigation.jsx';
 
 const email = 'vmercado04052004@gmail.com';
-const skills = [
-  { title: 'Front End', value: '[Add your skills]' },
-  { title: 'Design & Editing', value: '[Add your tools or skills]' },
-  { title: 'Additional Skills', value: '[Add relevant skills]' },
+const skillGroups = [
+  { title: 'Programming Languages', icon: '</>', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Java', 'C#', 'C'] },
+  { title: 'Frameworks & Tech', icon: '▣', items: ['React Native', 'Tailwind CSS', 'PhpMyAdmin', 'Firebase/Supabase'] },
+  { title: 'UI/UX & Creative', icon: '✎', items: ['Wireframing', 'Prototyping', 'Visual Design', 'Responsive Design', 'Video Editing', 'Motion Graphics'] },
+];
+const toolGroups = [
+  { title: 'Development & Documentation Tools', icon: '〈/〉', items: ['Microsoft Visual Studio Code', 'PyCharm', 'Expo Go', 'MySQL Workbench', 'draw.io', 'Vercel'] },
+  { title: 'Design & Creative Tools', icon: '◈', items: ['Figma', 'Canva', 'Adobe After Effects'] },
+  { title: 'Productivity & Collaboration Tools', icon: '▤', items: ['Google Workspace', 'Microsoft Office Suite', 'Zoom', 'Google Meet', 'Microsoft Teams'] },
 ];
 const certifications = [
   '2658c064-622a-4035-9809-eed80e25598f',
@@ -71,11 +76,20 @@ function Hero({ theme }) {
 
 function About() {
   return (
-    <section className="section" id="about"><div className="wrap">
-      <SectionHeading kicker="A little about me" title="About & Skills" note="A quick overview of what I do and the tools I use." />
-      <div className="about-grid">
-        <div className="about-text"><p>I'm interested in the details that make a digital experience feel clear, useful, and considered. My work sits across front end development, design, and editing.</p><p>More about my background: <span className="placeholder">[Add a short personal detail, focus, or area of interest.]</span></p></div>
-        <div className="skill-groups" aria-label="Skills grouped by category">{skills.map(({ title, value }) => <article className="skill-group" key={title}><h3>{title}</h3><div className="tags"><span className="tag placeholder">{value}</span></div></article>)}</div>
+    <section className="section technical-skills" id="about"><div className="wrap">
+      <header className="skills-heading"><h1>Technical Skills</h1><span aria-hidden="true" /></header>
+      <div className="technical-skill-groups" aria-label="Technical skills grouped by category">
+        {skillGroups.map(({ title, icon, items }) => <article className="technical-skill-card" key={title}>
+          <div className="technical-skill-title"><span className="skill-icon" aria-hidden="true">{icon}</span><h2>{title}</h2></div>
+          <ul className="skill-chip-list">{items.map((item) => <li className="skill-chip" key={item}>{item}</li>)}</ul>
+        </article>)}
+      </div>
+      <h2 className="tools-heading">Tools &amp; Software</h2>
+      <div className="tool-groups" aria-label="Tools and software grouped by category">
+        {toolGroups.map(({ title, icon, items }) => <article className="tool-card" key={title}>
+          <h3>{title}</h3>
+          <ul className="tool-list">{items.map((item) => <li key={item}><span className="tool-icon" aria-hidden="true">{icon}</span><span>{item}</span></li>)}</ul>
+        </article>)}
       </div>
     </div></section>
   );
