@@ -150,8 +150,10 @@ button:focus-visible,a:focus-visible{outline-color:var(--accent)}
 .about-panel .technical-skill-title h4{font-weight:700}
 @keyframes about-panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 :root[data-theme="light"] .about-profile{box-shadow:0 22px 58px rgba(21,55,96,.1),inset 0 1px #fff}
+@media(min-width:761px) and (max-width:960px){.about-profile{grid-template-columns:minmax(235px,.82fr) minmax(0,1.18fr)}.about-photo,.about-photo img{min-height:380px}.about-profile-copy{padding:clamp(24px,3.5vw,34px)}.about-profile-copy h1{font-size:clamp(2.5rem,5vw,3.5rem)}.about-focus{gap:6px}.about-focus li{font-size:.7rem}}
 @media(max-width:760px){.about-profile{grid-template-columns:1fr}.about-photo{min-height:0;aspect-ratio:4/3}.about-photo img{min-height:0}.about-profile-copy{padding:clamp(24px,6vw,38px)}.about-expertise-heading{display:block}.about-expertise-heading>p{margin-top:10px}}
 @media(max-width:520px){.about-page{padding-top:34px}.about-profile{border-radius:20px}.about-photo{aspect-ratio:1/1}.about-photo img{object-position:50% 30%}.about-tabs{width:100%}.about-tab{flex:1;padding-inline:9px;font-size:.76rem}.about-focus{gap:6px}.about-focus li{font-size:.7rem}}
+@media(max-width:380px){.about-profile-copy{padding:22px}.about-tab{padding-inline:5px;font-size:.7rem}.about-actions{gap:8px}.about-actions .button{padding-inline:13px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.about-panel{animation:none}}
 
 /* Compact, category-based portfolio */
