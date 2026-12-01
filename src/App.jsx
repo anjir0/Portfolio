@@ -86,7 +86,7 @@ function Hero({ theme }) {
             <div className="eyebrow">Portfolio &middot; Front End &middot; Design &middot; Editing</div>
             <h1>Vesti <span>Mercado</span></h1>
             <p className="hero-copy">I'm a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
-            <div className="actions"><a className="button" href="/projects.html">Explore my work <span aria-hidden="true">&#8599;</span></a><a className="button secondary" href="/contact.html">Get in touch</a></div>
+            <div className="actions"><a className="button" href="/projects.html">Explore my work <span aria-hidden="true">&#8599;</span></a><a className="button secondary" href="/assets/cv/vesti-mercado-cv-public.pdf" target="_blank" rel="noopener noreferrer">View CV <span aria-hidden="true">&#8599;</span></a></div>
           </div>
           <figure className="hero-portrait">
             <img src="/assets/profile/vesti-mercado.png" alt="Portrait of Vesti Mercado wearing glasses and a black shirt." width="2000" height="2000" />
@@ -271,25 +271,6 @@ function Contact() {
   );
 }
 
-function CVPreview() {
-  const cvUrl = '/assets/cv/vesti-mercado-cv-public.pdf';
-  return (
-    <section className="section cv-section" id="cv"><div className="wrap">
-      <SectionHeading kicker="Curriculum Vitae" title="My CV" note="Preview the public edition or download a copy." />
-      <div className="cv-actions">
-        <a className="button" href={cvUrl} download="Vesti-Mercado-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
-        <a className="button secondary" href={cvUrl} target="_blank" rel="noopener noreferrer">Open full preview <span aria-hidden="true">↗</span></a>
-      </div>
-      <div className="cv-preview-frame">
-        <object data={`${cvUrl}#view=FitH`} type="application/pdf" aria-label="Preview of Vesti Mercado's CV">
-          <p>PDF preview isn't supported in this browser. <a href={cvUrl} download="Vesti-Mercado-CV.pdf">Download the CV PDF</a>.</p>
-        </object>
-      </div>
-      <p className="cv-public-note">This public edition omits private contact details, school names, and references.</p>
-    </div></section>
-  );
-}
-
 function HomeLinks() {
   const pages = [
     { href: '/about.html', title: 'About & Skills', detail: 'Background, focus, and skills.' },
@@ -322,7 +303,7 @@ export default function App({ page = 'home' }) {
   }, []);
 
   const pageContent = {
-    home: <><Hero theme={theme} /><CVPreview /><HomeLinks /></>,
+    home: <><Hero theme={theme} /><HomeLinks /></>,
     about: <About />,
     projects: <Projects />,
     works: <Projects initialFilter="Graphic design" />,
