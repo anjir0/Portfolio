@@ -81,10 +81,17 @@ function Hero({ theme }) {
         />
       </div>
       <div className="wrap">
-      <div className="eyebrow">Portfolio · Front End · Design · Editing</div>
-      <h1>Vesti <span>Mercado</span></h1>
-      <p className="hero-copy">I'm a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
-      <div className="actions"><a className="button" href="/projects.html">Explore my work <span aria-hidden="true">↗</span></a><a className="button secondary" href="/contact.html">Get in touch</a></div>
+        <div className="hero-layout">
+          <div className="hero-content">
+            <div className="eyebrow">Portfolio &middot; Front End &middot; Design &middot; Editing</div>
+            <h1>Vesti <span>Mercado</span></h1>
+            <p className="hero-copy">I'm a Front End Developer, Designer, and Editor who enjoys bringing thoughtful ideas to life through clear visuals and considered digital experiences.</p>
+            <div className="actions"><a className="button" href="/projects.html">Explore my work <span aria-hidden="true">&#8599;</span></a><a className="button secondary" href="/contact.html">Get in touch</a></div>
+          </div>
+          <figure className="hero-portrait">
+            <img src="/assets/profile/vesti-mercado.png" alt="Portrait of Vesti Mercado wearing glasses and a black shirt." width="2000" height="2000" />
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -96,10 +103,6 @@ function About() {
   return (
     <section className="section about-page" id="about"><div className="wrap">
       <article className="about-profile">
-        <div className="about-photo">
-          <img src="/assets/profile/vesti-mercado.png" alt="Portrait of Vesti Mercado wearing glasses and a black shirt." width="2000" height="2000" />
-          <span className="about-photo-caption">Vesti Mercado <span aria-hidden="true">·</span> Developer &amp; Designer</span>
-        </div>
         <div className="about-profile-copy">
           <div className="kicker">About me</div>
           <h1>Hi, I’m <span>Vesti</span></h1>
