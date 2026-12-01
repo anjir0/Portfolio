@@ -91,22 +91,56 @@ function Hero({ theme }) {
 }
 
 function About() {
+  const [activePanel, setActivePanel] = useState('skills');
+
   return (
-    <section className="section technical-skills" id="about"><div className="wrap">
-      <header className="skills-heading"><h1>Technical Skills</h1><span aria-hidden="true" /></header>
-      <div className="technical-skill-groups" aria-label="Technical skills grouped by category">
-        {skillGroups.map(({ title, icon, items }) => <article className="technical-skill-card" key={title}>
-          <div className="technical-skill-title"><span className="skill-icon" aria-hidden="true">{icon}</span><h2>{title}</h2></div>
-          <ul className="skill-chip-list">{items.map((item) => <li className="skill-chip" key={item}>{item}</li>)}</ul>
-        </article>)}
-      </div>
-      <h2 className="tools-heading">Tools &amp; Software</h2>
-      <div className="tool-groups" aria-label="Tools and software grouped by category">
-        {toolGroups.map(({ title, icon, items }) => <article className="tool-card" key={title}>
-          <h3>{title}</h3>
-          <ul className="tool-list">{items.map((item) => <li key={item}><span className="tool-icon" aria-hidden="true">{icon}</span><span>{item}</span></li>)}</ul>
-        </article>)}
-      </div>
+    <section className="section about-page" id="about"><div className="wrap">
+      <article className="about-profile">
+        <div className="about-photo">
+          <img src="/assets/profile/vesti-mercado.png" alt="Portrait of Vesti Mercado wearing glasses and a black shirt." width="2000" height="2000" />
+          <span className="about-photo-caption">Vesti Mercado <span aria-hidden="true">·</span> Developer &amp; Designer</span>
+        </div>
+        <div className="about-profile-copy">
+          <div className="kicker">About me</div>
+          <h1>Hi, I’m <span>Vesti</span></h1>
+          <p className="about-intro">I’m a front-end developer, designer, and editor who enjoys making digital experiences clear, thoughtful, and useful.</p>
+          <p className="about-description">My work spans interface design, web development, visual compositions, and video editing. I like taking an idea from a rough concept to a polished result.</p>
+          <ul className="about-focus" aria-label="Areas of focus">
+            <li>Front-end development</li><li>UI/UX &amp; visual design</li><li>Video editing</li>
+          </ul>
+          <div className="actions about-actions"><a className="button" href="/projects.html">View projects</a><a className="button secondary" href="/contact.html">Get in touch</a></div>
+        </div>
+      </article>
+
+      <section className="about-expertise" aria-labelledby="about-expertise-title">
+        <header className="about-expertise-heading">
+          <div><div className="kicker">What I work with</div><h2 id="about-expertise-title">Skills &amp; tools</h2></div>
+          <p>Explore the technologies and software I use across my work.</p>
+        </header>
+        <div className="about-tabs" role="group" aria-label="Choose skills or tools">
+          <button className="about-tab" type="button" aria-pressed={activePanel === 'skills'} onClick={() => setActivePanel('skills')}>Technical skills</button>
+          <button className="about-tab" type="button" aria-pressed={activePanel === 'tools'} onClick={() => setActivePanel('tools')}>Tools &amp; software</button>
+        </div>
+        <div className="about-panel" key={activePanel}>
+          {activePanel === 'skills' ? <>
+            <header className="skills-heading"><h3>Technical Skills</h3><span aria-hidden="true" /></header>
+            <div className="technical-skill-groups" aria-label="Technical skills grouped by category">
+              {skillGroups.map(({ title, icon, items }) => <article className="technical-skill-card" key={title}>
+                <div className="technical-skill-title"><span className="skill-icon" aria-hidden="true">{icon}</span><h4>{title}</h4></div>
+                <ul className="skill-chip-list">{items.map((item) => <li className="skill-chip" key={item}>{item}</li>)}</ul>
+              </article>)}
+            </div>
+          </> : <>
+            <header className="skills-heading"><h3>Tools &amp; Software</h3><span aria-hidden="true" /></header>
+            <div className="tool-groups" aria-label="Tools and software grouped by category">
+              {toolGroups.map(({ title, icon, items }) => <article className="tool-card" key={title}>
+                <h4>{title}</h4>
+                <ul className="tool-list">{items.map((item) => <li key={item}><span className="tool-icon" aria-hidden="true">{icon}</span><span>{item}</span></li>)}</ul>
+              </article>)}
+            </div>
+          </>}
+        </div>
+      </section>
     </div></section>
   );
 }
