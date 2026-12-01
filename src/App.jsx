@@ -6,6 +6,11 @@ import { useTheme } from './theme.jsx';
 import Navigation from './Navigation.jsx';
 
 const email = 'vmercado04052004@gmail.com';
+const socialLinks = [
+  { name: 'Facebook', short: 'f', href: 'https://www.facebook.com/gielosahm/' },
+  { name: 'Instagram', short: '◎', href: 'https://www.instagram.com/prodbygelo_/' },
+  { name: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/in/vesti-mercado-564a59411/' },
+];
 const skillGroups = [
   { title: 'Programming Languages', icon: '</>', items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React', 'Java', 'C#', 'C'] },
   { title: 'Frameworks & Tech', icon: '▣', items: ['React Native', 'Tailwind CSS', 'PhpMyAdmin', 'Firebase/Supabase'] },
@@ -221,7 +226,9 @@ function Contact() {
   }
   return (
     <section className="section" id="contact"><div className="wrap"><div className="contact-box">
-      <div><div className="kicker">Let's connect</div><h2>Have a project in mind?</h2><p>Reach out by email. I'd be happy to hear from you.</p><a className="email" href={`mailto:${email}`}>{email}</a></div>
+      <div><div className="kicker">Let's connect</div><h2>Have a project in mind?</h2><p>Reach out by email or find me on social media.</p><a className="email" href={`mailto:${email}`}>{email}</a>
+        <nav className="social-links" aria-label="Social profiles">{socialLinks.map(({ name, short, href }) => <a className="social-link" href={href} key={name} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">{short}</span>{name}</a>)}</nav>
+      </div>
       <div className="contact-actions"><a className="button" href={`mailto:${email}`}>Send an email</a><button className="button secondary" type="button" onClick={copyEmail}>{copied ? 'Email copied' : 'Copy email'}</button></div>
     </div></div></section>
   );
