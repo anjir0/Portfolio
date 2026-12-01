@@ -271,6 +271,25 @@ function Contact() {
   );
 }
 
+function CVPreview() {
+  const cvUrl = '/assets/cv/vesti-mercado-cv-public.pdf';
+  return (
+    <section className="section cv-section" id="cv"><div className="wrap">
+      <SectionHeading kicker="Curriculum Vitae" title="My CV" note="Preview the public edition or download a copy." />
+      <div className="cv-actions">
+        <a className="button" href={cvUrl} download="Vesti-Mercado-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+        <a className="button secondary" href={cvUrl} target="_blank" rel="noopener noreferrer">Open full preview <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="cv-preview-frame">
+        <object data={`${cvUrl}#view=FitH`} type="application/pdf" aria-label="Preview of Vesti Mercado's CV">
+          <p>PDF preview isn't supported in this browser. <a href={cvUrl} download="Vesti-Mercado-CV.pdf">Download the CV PDF</a>.</p>
+        </object>
+      </div>
+      <p className="cv-public-note">This public edition omits private contact details, school names, and references.</p>
+    </div></section>
+  );
+}
+
 function HomeLinks() {
   const pages = [
     { href: '/about.html', title: 'About & Skills', detail: 'Background, focus, and skills.' },
@@ -303,7 +322,7 @@ export default function App({ page = 'home' }) {
   }, []);
 
   const pageContent = {
-    home: <><Hero theme={theme} /><HomeLinks /></>,
+    home: <><Hero theme={theme} /><CVPreview /><HomeLinks /></>,
     about: <About />,
     projects: <Projects />,
     works: <Projects initialFilter="Graphic design" />,
